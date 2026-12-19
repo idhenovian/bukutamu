@@ -347,28 +347,30 @@
       };
 
      try {
-        const res = await fetch(SCRIPT_URL, {
+        await fetch(SCRIPT_URL, {
           method: 'POST',
+          mode: 'no-cors',
           headers: {
             'Content-Type': 'text/plain;charset=utf-8'
           },
           body: JSON.stringify(payload)
         });
-        const result = await res.json();
 
-        if (result.status === 'success') {
-          document.getElementById('sukses-kategori').textContent = result.kategori;
-          document.getElementById('sukses-id').textContent = result.id;
-          formContainer.classList.add('hidden');
-          suksesBox.classList.remove('hidden');
-        } else {
-          alert('Gagal menyimpan: ' + result.message);
-        }
+        // Karena mode no-cors tidak bisa membaca JSON balasan, langsung tampilkan sukses
+        const labelKategori = document.getElementById('kategori').value === 'khusus'
+          ? 'Tamu Khusus (Kedinasan)'
+          : 'Tamu Umum';
+        document.getElementById('sukses-kategori').textContent = labelKategori;
+        document.getElementById('sukses-id').textContent = 'Tercatat Otomatis';
+        formContainer.classList.add('hidden');
+        suksesBox.classList.remove('hidden');
+
       } catch (err) {
-        alert('Terjadi kesalahan koneksi. Pastikan URL Web App sudah benar.');
+        alert('Terjadi kesalahan koneksi. Pastikan internet aktif.');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Simpan Buku Tamu';
+      }
       }
     });
   </script>
