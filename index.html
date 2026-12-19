@@ -116,7 +116,7 @@
             placeholder="Tuliskan maksud dan tujuan kunjungan">
         </div>
 
-       <!-- Tanda Tangan Digital -->
+        <!-- Tanda Tangan Digital -->
         <div>
           <div class="flex justify-between items-center mb-1">
             <label class="block text-xs font-semibold text-slate-700">
@@ -248,15 +248,39 @@
 
     const canvas = document.getElementById('signature-pad');
     const ctx = canvas.getContext('2d');
+    const ttdStatus = document.getElementById('ttd-status');
     let drawing = false;
     let hasSignature = false;
 
-    // Tutup keyboard otomatis saat user menekan Enter/Selesai di kolom Keperluan
+    function setTTDState(state) {
+      canvas.classList.remove(
+        'border-dashed', 'border-slate-300', 'bg-slate-50',
+        'border-solid', 'border-blue-500', 'bg-blue-50', 'ring-2', 'ring-blue-200',
+        'border-emerald-500', 'bg-emerald-50'
+      );
+
+      if (state === 'active') {
+        canvas.classList.add('border-solid', 'border-blue-500', 'bg-blue-50', 'ring-2', 'ring-blue-200');
+        ttdStatus.textContent = '(Sedang mengisi...)';
+        ttdStatus.className = 'font-semibold text-blue-600';
+      } else if (state === 'done') {
+        canvas.classList.add('border-solid', 'border-emerald-500', 'bg-emerald-50');
+        ttdStatus.textContent = '✓ Sudah terisi';
+        ttdStatus.className = 'font-semibold text-emerald-600';
+      } else {
+        canvas.classList.add('border-dashed', 'border-slate-300', 'bg-slate-50');
+        ttdStatus.textContent = '(Sentuh area di bawah)';
+        ttdStatus.className = 'font-normal text-slate-400';
+      }
+    }
+
+    // Tutup keyboard otomatis & nyalakan kotak TTD saat user menekan Enter/Selesai di kolom Keperluan
     document.getElementById('keperluan').addEventListener('keydown', function(e) {
       if (e.key === 'Enter') {
         e.preventDefault();
         this.blur();
         canvas.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (!hasSignature) setTTDState('active');
       }
     });
 
@@ -282,17 +306,18 @@
       return { x: clientX - rect.left, y: clientY - rect.top };
     }
 
-    canvas.addEventListener('mousedown', (e) => { drawing = true; hasSignature = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+    canvas.addEventListener('mousedown', (e) => { drawing = true; hasSignature = true; setTTDState('active'); const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
     canvas.addEventListener('mousemove', (e) => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
-    window.addEventListener('mouseup', () => { drawing = false; });
+    window.addEventListener('mouseup', () => { if (drawing) { drawing = false; if (hasSignature) setTTDState('done'); } });
 
-    canvas.addEventListener('touchstart', (e) => { drawing = true; hasSignature = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); }, { passive: false });
+    canvas.addEventListener('touchstart', (e) => { drawing = true; hasSignature = true; setTTDState('active'); const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); }, { passive: false });
     canvas.addEventListener('touchmove', (e) => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); }, { passive: false });
-    canvas.addEventListener('touchend', () => { drawing = false; });
+    canvas.addEventListener('touchend', () => { if (drawing) { drawing = false; if (hasSignature) setTTDState('done'); } });
 
     function hapusTTD() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       hasSignature = false;
+      setTTDState('idle');
     }
 
     // ====== KAMERA SELFIE LANGSUNG ======
