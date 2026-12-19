@@ -8,6 +8,9 @@
   <style>
     canvas { touch-action: none; }
     video { transform: scaleX(-1); } /* efek cermin untuk kamera depan */
+    .beauty-on {
+      filter: brightness(1.12) contrast(1.03) saturate(1.08) blur(0.4px);
+    }
   </style>
 </head>
 <body class="bg-slate-100 min-h-screen font-sans text-slate-800">
@@ -137,12 +140,15 @@
 
           <!-- Area Live Kamera -->
           <div id="kamera-wrap" class="hidden mt-2 space-y-2">
-            <video id="camera-video" autoplay playsinline class="w-full rounded-lg border border-slate-300 bg-black max-h-64 object-cover"></video>
+            <video id="camera-video" autoplay playsinline class="w-full rounded-lg border border-slate-300 bg-black max-h-64 object-cover beauty-on"></video>
             <div class="flex gap-2">
+              <button type="button" id="btn-beauty" onclick="toggleBeauty()" class="px-3 bg-pink-600 text-white text-xs font-semibold py-2.5 rounded-lg">
+                ✨ Beauty: ON
+              </button>
               <button type="button" onclick="ambilFotoKamera()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2.5 rounded-lg">
                 Ambil Foto
               </button>
-              <button type="button" onclick="tutupKamera()" class="px-4 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold py-2.5 rounded-lg">
+              <button type="button" onclick="tutupKamera()" class="px-3 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold py-2.5 rounded-lg">
                 Batal
               </button>
             </div>
@@ -321,15 +327,30 @@
       setTTDState('idle');
     }
 
-    // ====== KAMERA SELFIE LANGSUNG ======
+    // ====== KAMERA SELFIE LANGSUNG + BEAUTY ======
     let selfieBase64 = '';
     let cameraStream = null;
+    let beautyActive = true; // default langsung aktif ringan
     const videoEl = document.getElementById('camera-video');
     const kameraWrap = document.getElementById('kamera-wrap');
     const btnBukaKamera = document.getElementById('btn-buka-kamera');
     const previewWrap = document.getElementById('preview-wrap');
     const fotoPreview = document.getElementById('foto-preview');
     const kameraError = document.getElementById('kamera-error');
+
+    function toggleBeauty() {
+      beautyActive = !beautyActive;
+      const btnBeauty = document.getElementById('btn-beauty');
+      if (beautyActive) {
+        videoEl.classList.add('beauty-on');
+        btnBeauty.textContent = '✨ Beauty: ON';
+        btnBeauty.className = 'px-3 bg-pink-600 text-white text-xs font-semibold py-2.5 rounded-lg';
+      } else {
+        videoEl.classList.remove('beauty-on');
+        btnBeauty.textContent = 'Normal';
+        btnBeauty.className = 'px-3 bg-slate-600 text-white text-xs font-semibold py-2.5 rounded-lg';
+      }
+    }
 
     async function bukaKamera() {
       kameraError.classList.add('hidden');
@@ -359,6 +380,9 @@
       // Balik horizontal agar hasil foto sesuai tampilan cermin
       tctx.translate(tempCanvas.width, 0);
       tctx.scale(-1, 1);
+      if (beautyActive) {
+        tctx.filter = 'brightness(1.12) contrast(1.03) saturate(1.08) blur(0.4px)';
+      }
       tctx.drawImage(videoEl, 0, 0, tempCanvas.width, tempCanvas.height);
 
       selfieBase64 = tempCanvas.toDataURL('image/jpeg', 0.65);
@@ -383,7 +407,7 @@
       previewWrap.classList.add('hidden');
       btnBukaKamera.textContent = '📷 Buka Kamera Selfie';
     }
-    // ===================================
+    // ============================================
 
     function bukaForm(tipe) {
       document.getElementById('kategori').value = tipe;
