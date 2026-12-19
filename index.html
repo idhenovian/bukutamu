@@ -45,7 +45,7 @@
         <div class="bg-blue-600 text-white rounded-xl p-3 font-bold text-lg">01</div>
         <div>
           <h2 class="font-bold text-blue-900 text-base">Buku Tamu Khusus</h2>
-          <p class="text-xs text-slate-600 mt-1">Untuk tamu dengan urusan kedinasan (Dinas Pendidikan, Dinas Lain, Pengawas, Sekolah, Kepala Sekolah, dll).</p>
+          <p class="text-xs text-slate-600 mt-1">Untuk tamu dengan urusan kedinasan (Dinas Pendidikan, Dinas Lain, Pengawas, Puskesmas, SMP/MTs, Kepala Sekolah, dll).</p>
         </div>
       </button>
 
@@ -77,11 +77,14 @@
         <div id="field-khusus" class="hidden space-y-4">
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">NIP / NIK *</label>
-            <input type="text" id="nip_nik" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" placeholder="Masukkan NIP atau NIK">
+            <input type="text" id="nip_nik" inputmode="numeric" maxlength="18"
+              oninput="this.value = this.value.replace(/\D/g, '')"
+              class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+              placeholder="Masukkan 16 digit NIK atau 18 digit NIP (tanpa spasi)">
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Instansi Asal *</label>
-            <input type="text" id="instansi" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" placeholder="Contoh: Disdikbud Kab. Bojonegoro">
+            <input type="text" id="instansi" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Contoh: Disdikbud Kab. Bojonegoro">
           </div>
         </div>
 
@@ -89,7 +92,7 @@
         <div id="field-umum" class="hidden space-y-4">
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Status *</label>
-            <select id="status_tamu" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+            <select id="status_tamu" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
               <option value="Wali Murid">Wali Murid</option>
               <option value="Alumni">Alumni</option>
               <option value="Umum">Umum</option>
@@ -99,12 +102,15 @@
 
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor HP / WhatsApp *</label>
-          <input type="tel" id="no_hp" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" placeholder="08xxxxxxxxxx">
+          <input type="tel" id="no_hp" required inputmode="numeric" minlength="11" maxlength="13"
+            oninput="this.value = this.value.replace(/\D/g, '')"
+            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+            placeholder="08xxxxxxxxxx (minimal 11 digit, tanpa spasi)">
         </div>
 
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Keperluan *</label>
-          <textarea id="keperluan" rows="2" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" placeholder="Tuliskan maksud dan tujuan kunjungan"></textarea>
+          <textarea id="keperluan" rows="2" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Tuliskan maksud dan tujuan kunjungan"></textarea>
         </div>
 
         <!-- Tanda Tangan Digital -->
@@ -325,6 +331,23 @@
 
     document.getElementById('guestForm').addEventListener('submit', async function(e) {
       e.preventDefault();
+
+      const kategoriAktif = document.getElementById('kategori').value;
+      const nipNikVal = document.getElementById('nip_nik').value.trim();
+
+      if (kategoriAktif === 'khusus' && nipNikVal.length !== 16 && nipNikVal.length !== 18) {
+        alert('NIP harus 18 digit atau NIK harus 16 digit angka (tanpa spasi).');
+        document.getElementById('nip_nik').focus();
+        return;
+      }
+
+      const noHpVal = document.getElementById('no_hp').value.trim();
+      if (noHpVal.length < 11) {
+        alert('Nomor HP / WhatsApp minimal 11 digit angka (tanpa spasi).');
+        document.getElementById('no_hp').focus();
+        return;
+      }
+
       if (!hasSignature) {
         alert('Mohon lengkapi tanda tangan digital terlebih dahulu.');
         return;
@@ -335,18 +358,18 @@
       btn.textContent = 'Menyimpan...';
 
       const payload = {
-        kategori: document.getElementById('kategori').value,
+        kategori: kategoriAktif,
         nama: document.getElementById('nama').value,
-        nip_nik: document.getElementById('nip_nik').value,
+        nip_nik: nipNikVal,
         instansi: document.getElementById('instansi').value,
         status_tamu: document.getElementById('status_tamu').value,
-        no_hp: document.getElementById('no_hp').value,
+        no_hp: noHpVal,
         keperluan: document.getElementById('keperluan').value,
         tanda_tangan: canvas.toDataURL('image/png'),
         foto_selfie: selfieBase64
       };
 
-     try {
+      try {
         await fetch(SCRIPT_URL, {
           method: 'POST',
           mode: 'no-cors',
@@ -356,8 +379,7 @@
           body: JSON.stringify(payload)
         });
 
-        // Karena mode no-cors tidak bisa membaca JSON balasan, langsung tampilkan sukses
-        const labelKategori = document.getElementById('kategori').value === 'khusus'
+        const labelKategori = kategoriAktif === 'khusus'
           ? 'Tamu Khusus (Kedinasan)'
           : 'Tamu Umum';
         document.getElementById('sukses-kategori').textContent = labelKategori;
