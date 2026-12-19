@@ -306,13 +306,14 @@
       return { x: clientX - rect.left, y: clientY - rect.top };
     }
 
-    canvas.addEventListener('mousedown', (e) => { drawing = true; hasSignature = true; setTTDState('active'); const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
-    canvas.addEventListener('mousemove', (e) => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
-    window.addEventListener('mouseup', () => { if (drawing) { drawing = false; if (hasSignature) setTTDState('done'); } });
+    // hasSignature baru bernilai true saat jari/mouse benar-benar digeser (mencoret)
+    canvas.addEventListener('mousedown', (e) => { drawing = true; setTTDState('active'); const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+    canvas.addEventListener('mousemove', (e) => { if (!drawing) return; hasSignature = true; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+    window.addEventListener('mouseup', () => { if (drawing) { drawing = false; setTTDState(hasSignature ? 'done' : 'idle'); } });
 
-    canvas.addEventListener('touchstart', (e) => { drawing = true; hasSignature = true; setTTDState('active'); const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); }, { passive: false });
-    canvas.addEventListener('touchmove', (e) => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); }, { passive: false });
-    canvas.addEventListener('touchend', () => { if (drawing) { drawing = false; if (hasSignature) setTTDState('done'); } });
+    canvas.addEventListener('touchstart', (e) => { drawing = true; setTTDState('active'); const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); }, { passive: false });
+    canvas.addEventListener('touchmove', (e) => { if (!drawing) return; hasSignature = true; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); }, { passive: false });
+    canvas.addEventListener('touchend', () => { if (drawing) { drawing = false; setTTDState(hasSignature ? 'done' : 'idle'); } });
 
     function hapusTTD() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
