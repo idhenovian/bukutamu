@@ -116,13 +116,15 @@
             placeholder="Tuliskan maksud dan tujuan kunjungan">
         </div>
 
-        <!-- Tanda Tangan Digital -->
+       <!-- Tanda Tangan Digital -->
         <div>
           <div class="flex justify-between items-center mb-1">
-            <label class="block text-xs font-semibold text-slate-700">Tanda Tangan Digital *</label>
+            <label class="block text-xs font-semibold text-slate-700">
+              Tanda Tangan Digital * <span id="ttd-status" class="font-normal text-slate-400">(Sentuh area di bawah)</span>
+            </label>
             <button type="button" onclick="hapusTTD()" class="text-xs text-red-600 hover:underline">Hapus</button>
           </div>
-          <canvas id="signature-pad" class="w-full h-36 border-2 border-dashed border-slate-300 rounded-lg bg-slate-50 cursor-crosshair"></canvas>
+          <canvas id="signature-pad" class="w-full h-36 border-2 border-dashed border-slate-300 rounded-lg bg-slate-50 cursor-crosshair transition-colors duration-200"></canvas>
         </div>
 
         <!-- Foto Selfie Langsung Kamera (Opsional) -->
