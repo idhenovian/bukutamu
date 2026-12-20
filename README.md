@@ -1,6 +1,3 @@
-## 📸 Tampilan Aplikasi
-
-
 
 <p align="center">
   <b>Tanda Tangan Digital & Kamera Selfie</b><br>
