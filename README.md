@@ -9,7 +9,7 @@ Aplikasi web buku tamu digital berbasis **QR Code** untuk **SD Negeri Cancung 1 
 ## ✨ Fitur Utama
 
 * **Dual Kategori Tamu:**
-  * **Tamu Khusus:** Dikhususkan bagi tamu dinas/instansi (seperti Dinas, Puskesmas Bubulan, SMP/MTs Bubulan, dll.) dengan isian **NIP/NIK** dan **Instansi Asal**.
+  * **Tamu Khusus:** Dikhususkan bagi tamu dinas/instansi (seperti Dinas, Puskesmas, SMP/MTs, Pengawas,dll.) dengan isian **NIP/NIK** dan **Instansi Asal**.
   * **Tamu Umum:** Dikhususkan bagi pengunjung umum dengan pilihan kategori (*Wali Murid*, *Alumni*, dan *Umum*).
 * **Validasi Input Otomatis:**
   * Validasi NIP/NIK khusus angka (**16 digit** untuk NIK atau **18 digit** untuk NIP).
