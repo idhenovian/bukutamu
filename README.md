@@ -1,12 +1,6 @@
 ## 📸 Tampilan Aplikasi
 
-| Halaman Utama & Verifikasi GPS | Validasi Di Luar Area (Geofencing) |
-| :---: | :---: |
-| <img src="screenshots/home.jpg" width="260" alt="Halaman Utama Buku Tamu Digital"> | <img src="screenshots/luar-area.jpg" width="260" alt="Peringatan Di Luar Area Sekolah"> |
 
-| Form Tamu Khusus (Kedinasan) | Form Tamu Umum (Wali Murid/Alumni) |
-| :---: | :---: |
-| <img src="screenshots/tamu-khusus.jpg" width="260" alt="Form Tamu Khusus"> | <img src="screenshots/tamu-umum.jpg" width="260" alt="Form Tamu Umum"> |
 
 <p align="center">
   <b>Tanda Tangan Digital & Kamera Selfie</b><br>
