@@ -42,9 +42,9 @@ Aplikasi web buku tamu digital berbasis **QR Code** untuk **SD Negeri Cancung 1 
 
 ## 🚀 Pengaturan Backend (Google Apps Script)
 
-1. Buat Google Sheets baru dan buka menu **Extensions > Apps Script**.
-2. Tempelkan kode *backend* Apps Script, lalu jalankan fungsi **`setupSpreadsheet`** untuk membuat *sheet* **`Tamu_Khusus`** dan **`Tamu_Umum`** secara otomatis beserta *header* kolomnya.
-3. Klik **Deploy > New deployment > Web app** dengan akses **Anyone** (*Siapa saja*).
+1. Google Sheets **Extensions > Apps Script**.
+2. Kode *backend* Apps Script **`setupSpreadsheet`** untuk membuat *sheet* **`Tamu_Khusus`** dan **`Tamu_Umum`** secara otomatis beserta *header* kolomnya.
+3. **Deploy > New deployment > Web app** akses **Anyone** (*Siapa saja*).
 4. Salin URL Web App yang dihasilkan dan hubungkan ke konfigurasi endpoint pada `index.html`.
 
 ---
