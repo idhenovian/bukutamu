@@ -1,8 +1,3 @@
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?logo=javascript&logoColor=black)
-![Google Apps Script](https://img.shields.io/badge/Backend-Google%20Apps%20Script-4285F4?logo=google&logoColor=white)
-![Geofencing](https://img.shields.io/badge/Geofencing-Radius%20100m-brightgreen)
-![Maintained?](https://img.shields.io/badge/Maintained%3F-yes-green)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-bukutamu.sdncancung1.sch.id-blue)](https://bukutamu.sdncancung1.sch.id)
 ## 📸 Tampilan Aplikasi
 
