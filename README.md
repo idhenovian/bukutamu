@@ -1,13 +1,17 @@
 ## 📸 Tampilan Aplikasi
 
-| Halaman Utama & Pilih Kategori | Validasi GPS & Geofencing (100m) |
+| Halaman Utama & Verifikasi GPS | Validasi Di Luar Area (Geofencing) |
 | :---: | :---: |
-| ![Halaman Utama](screenshots/home.png) | ![Validasi GPS](screenshots/verifikasi.png) |
+| <img src="screenshots/home.jpg" width="260" alt="Halaman Utama Buku Tamu Digital"> | <img src="screenshots/luar-area.jpg" width="260" alt="Peringatan Di Luar Area Sekolah"> |
 
-| Form Tamu Khusus (Dinas/Instansi) | Form Tamu Umum (Wali Murid/Alumni) |
+| Form Tamu Khusus (Kedinasan) | Form Tamu Umum (Wali Murid/Alumni) |
 | :---: | :---: |
-| ![Form Tamu Khusus](screenshots/tamu-khusus.png) | ![Form Tamu Umum](screenshots/tamu-umum.png) |
-# 📖 Buku Tamu Digital - SD Negeri Cancung 1 Bubulan
+| <img src="screenshots/tamu-khusus.jpg" width="260" alt="Form Tamu Khusus"> | <img src="screenshots/tamu-umum.jpg" width="260" alt="Form Tamu Umum"> |
+
+<p align="center">
+  <b>Tanda Tangan Digital & Kamera Selfie</b><br>
+  <img src="screenshots/ttd-selfie.jpg" width="260" alt="Tanda Tangan Digital dan Selfie">
+</p>
 
 Aplikasi web buku tamu digital berbasis **QR Code** untuk **SD Negeri Cancung 1 Bubulan** (Dukuh Rejo, Desa Cancung, Kecamatan Bubulan, Kabupaten Bojonegoro, Jawa Timur 62172). Aplikasi ini mempermudah pencatatan kunjungan tamu secara *paperless*, terstruktur, dan terverifikasi lokasi secara *real-time*.
 
