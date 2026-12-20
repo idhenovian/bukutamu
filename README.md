@@ -1,9 +1,3 @@
-
-<p align="center">
-  <b>Tanda Tangan Digital & Kamera Selfie</b><br>
-  <img src="screenshots/ttd-selfie.jpg" width="260" alt="Tanda Tangan Digital dan Selfie">
-</p>
-
 Aplikasi web buku tamu digital berbasis **QR Code** untuk **SD Negeri Cancung 1 Bubulan** (Dukuh Rejo, Desa Cancung, Kecamatan Bubulan, Kabupaten Bojonegoro, Jawa Timur 62172). Aplikasi ini mempermudah pencatatan kunjungan tamu secara *paperless*, terstruktur, dan terverifikasi lokasi secara *real-time*.
 
 🌐 **Akses Aplikasi:** [https://bukutamu.sdncancung1.sch.id](https://bukutamu.sdncancung1.sch.id)
