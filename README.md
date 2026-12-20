@@ -1,10 +1,10 @@
 ## 📸 Tampilan Aplikasi
 
-| Halaman Utama & Verifikasi GPS | Validasi Di Luar Area (Geofencing) |
+| Halaman Utama | Tamu Khusus  |
 | :---: | :---: |
 | <img src="screenshot1.jpg" width="260" alt="Screenshot 1"> | <img src="screenshot2.jpg" width="260" alt="Screenshot 2"> |
 
-| Form Tamu Khusus (Kedinasan) | Form Tamu Umum (Wali Murid/Alumni) |
+| Tamu Umum | Tanda Tangan & Foto Selfie |
 | :---: | :---: |
 | <img src="screenshot3.jpg" width="260" alt="Screenshot 3"> | <img src="screenshot4.jpg" width="260" alt="Screenshot 4"> |
 
