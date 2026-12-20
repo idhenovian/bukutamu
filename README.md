@@ -52,4 +52,4 @@ Aplikasi web buku tamu digital berbasis **QR Code** untuk **SD Negeri Cancung 1 
 ## 🏫 Pengembang & Institusi
 
 * **Institusi:** SD Negeri Cancung 1 Bubulan  
-* **Alamat:** Dukuh Re
+* **Alamat:** Desa Cancung Bubulan 62172
